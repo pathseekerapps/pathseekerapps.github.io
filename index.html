@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk With Me: Bible Companion</title>
+<meta name="description" content="Walk With Me is a Bible app with a calm reader and a companion to talk with when life is hard. Free to use, no pop-up ads.">
+<meta property="og:title" content="Walk With Me: Bible Companion">
+<meta property="og:image" content="https://pathseekerapps.github.io/img/share.jpg">
+<link rel="icon" href="img/logo.png">
+<style>
+@font-face{font-family:Lora;src:url(fonts/lora.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--navy:#10315f;--blue:#1f66c1;--sky:#d9ecfc;--cream:#fff8ec;--gold:#e0a526;--ink:#22304a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px;overflow-x:hidden}
+h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--navy);line-height:1.2;margin:0 0 14px}
+h1{font-size:clamp(2.5rem,7vw,4.2rem)}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem)}
+h3{font-size:1.12rem}
+img{max-width:100%}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:9;background:rgba(217,236,252,.94);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Lora,Georgia,serif;font-weight:700;color:var(--navy);text-decoration:none}
+.brand img{width:38px;height:38px}
+.links a{margin-right:22px;text-decoration:none;color:var(--navy);font-weight:700;font-size:.95rem}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:15px 30px;border-radius:999px;box-shadow:0 8px 22px rgba(16,49,95,.3)}
+.btn.small{padding:8px 18px;font-size:.9rem;box-shadow:none}
+.btn.light{background:#fff;color:var(--navy)}
+.links .btn{color:#fff;margin:0}
+header{background:linear-gradient(180deg,var(--sky) 0%,#eef6fd 55%,#fdf0d8 100%);text-align:center;padding-top:40px;position:relative}
+.eyebrow{display:inline-block;background:#fff;border-radius:999px;padding:5px 16px;font-size:.85rem;font-weight:700;color:var(--blue);margin-bottom:18px}
+.lead{max-width:580px;margin:0 auto 28px;font-size:1.18rem}
+.note{font-size:.9rem;margin:14px 0 0;opacity:.8}
+.stage{position:relative;margin-top:44px;padding-bottom:40px;display:flex;justify-content:center;align-items:flex-end}
+.stage .scene{position:absolute;left:0;bottom:0;width:100%;height:78%;object-fit:cover;object-position:center 55%;-webkit-mask-image:linear-gradient(transparent,#000 35%);mask-image:linear-gradient(transparent,#000 35%)}
+.phone{position:relative;display:block;width:250px;border:7px solid #14233f;border-radius:34px;background:#14233f;box-shadow:0 24px 50px rgba(16,49,95,.35)}
+.stage .phone{width:min(250px,48vw)}
+.stage .side{width:min(200px,36vw);margin:0 -22px 0 -22px;opacity:.98}
+.stage .side.l{transform:rotate(-7deg)}
+.stage .side.r{transform:rotate(7deg)}
+.stage .main{z-index:2}
+.verse{background:var(--navy);color:#fff;text-align:center;padding:48px 22px;font-family:Lora,Georgia,serif;font-size:clamp(1.25rem,3.4vw,1.7rem);margin:0}
+.verse cite{display:block;margin-top:12px;color:#ffd77e;font-style:normal;font-size:1rem}
+section{padding:76px 0;scroll-margin-top:60px}
+.head{text-align:center;max-width:640px;margin:0 auto 42px}
+.row{display:flex;flex-wrap:wrap;gap:44px;align-items:center;justify-content:center}
+.row .text{flex:1 1 320px;max-width:520px}
+.row.flip{flex-direction:row-reverse}
+.blob{padding:30px 46px;border-radius:40px;background:linear-gradient(160deg,var(--sky),#fdf0d8)}
+.ticks{list-style:none;padding:0}
+.ticks li{position:relative;padding-left:34px;margin-bottom:13px}
+.ticks li::before{content:"\2713";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;line-height:22px;text-align:center}
+.white{background:#fff}
+.kids{background:linear-gradient(180deg,#ffe9cf,#fff8ec)}
+.kidart{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:center}
+.kidart img{border-radius:22px;border:6px solid #fff;box-shadow:0 18px 40px rgba(122,75,20,.25);display:block}
+.kidart .tall{width:min(300px,100%);transform:rotate(-2deg)}
+.kidart .wide{width:min(620px,100%);transform:rotate(1.5deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e3ecf7;border-radius:22px;padding:24px;box-shadow:0 8px 24px rgba(16,49,95,.07)}
+.card p{margin:0;font-size:.97rem}
+.card svg{width:48px;height:48px;padding:11px;border-radius:15px;background:var(--sky);fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.num{display:inline-block;width:46px;height:46px;line-height:46px;text-align:center;border-radius:50%;background:var(--gold);color:#fff;font:700 1.2rem Lora,Georgia,serif;margin-bottom:14px}
+.care{background:var(--navy);color:#e8f1ff}
+.care h2,.care h3{color:#fff}
+.care .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none}
+details{background:#fff;border:1px solid #e3ecf7;border-radius:16px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details p{margin:10px 0 0}
+.narrow{max-width:720px}
+.cta{position:relative;text-align:center;padding:90px 22px 230px;background:var(--sky);overflow:hidden}
+.cta .scene{position:absolute;left:0;bottom:0;width:100%;height:270px;object-fit:cover;object-position:center 55%;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+.cta>*:not(.scene){position:relative}
+footer{background:var(--navy);color:#cfdcf2;text-align:center;padding:40px 22px;font-size:.93rem}
+footer a{color:#fff;display:inline-block;margin:4px 10px}
+@media(max-width:760px){.links a:not(.btn){display:none}section{padding:56px 0}.blob{padding:24px 34px}.row .phone{width:230px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="">Walk With Me</a>
+  <span class="links"><a href="#ai">Companion</a><a href="#kids">Kids Stories</a><a href="#features">Features</a><a href="#faq">Questions</a><a href="#help">Support</a><a class="btn small" href="https://play.google.com/store/apps/details?id=com.pathseeker.walkwithme">Get the app</a></span>
+</div></nav>
+
+<header id="top">
+  <div class="wrap">
+    <span class="eyebrow">Bible Companion for Android</span>
+    <h1>Walk With Me</h1>
+    <p class="lead">A Bible app that walks beside you. Read Scripture in a calm, beautiful reader, and talk with an AI companion when life feels heavy.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.pathseeker.walkwithme">Get it on Google Play</a>
+    <p class="note">Free to use. No pop-up ads.</p>
+  </div>
+  <div class="stage">
+    <img class="scene" src="img/path.jpg" alt="">
+    <img class="phone side l" src="img/bible.jpg" alt="Bible reader">
+    <img class="phone main" src="img/home.jpg" alt="Home screen with the verse of the day">
+    <img class="phone side r" src="img/walk.jpg" alt="Companion greeting">
+  </div>
+</header>
+
+<blockquote class="verse">&ldquo;Come to me, all you who labor and are heavily burdened, and I will give you rest.&rdquo;<cite>Matthew 11:28</cite></blockquote>
+
+<section id="ai" class="white"><div class="wrap row">
+  <div class="text">
+    <h2>A companion for the heavy days</h2>
+    <p>Tell it what is on your heart, any time of day. It answers with understanding, Bible verses and a short prayer, and points you to Jesus.</p>
+    <ul class="ticks">
+      <li><strong>Give it a name</strong> you are comfortable with, such as Grace or Daniel.</li>
+      <li><strong>Verses you can open</strong> and read in full with a tap.</li>
+      <li><strong>It remembers what matters</strong> with a private note kept on your phone.</li>
+    </ul>
+    <p><small>It is an AI, not a person, pastor or counselor. It never speaks as Jesus.</small></p>
+  </div>
+  <div class="blob"><img class="phone" loading="lazy" src="img/reply.jpg" alt="Companion replying with a Bible verse"></div>
+</div></section>
+
+<section><div class="wrap row flip">
+  <div class="text">
+    <h2>Read it like a book</h2>
+    <p>Turn pages in a warm, book-style reader, or switch to scrolling. Pick up right where you left off.</p>
+    <ul class="ticks">
+      <li><strong>Read for me</strong> reads the passage aloud.</li>
+      <li><strong>Explain any verse</strong> in short, simple words.</li>
+      <li><strong>Highlight, bookmark and take notes</strong> as you go.</li>
+    </ul>
+  </div>
+  <div class="blob"><img class="phone" loading="lazy" src="img/bible.jpg" alt="Genesis in the book-style reader"></div>
+</div></section>
+
+<section class="white"><div class="wrap row">
+  <div class="text">
+    <h2>A journal for your walk</h2>
+    <p>Write to God like a diary, keep a prayer list and mark prayers answered. Your journal stays on your phone.</p>
+  </div>
+  <div class="blob"><img class="phone" loading="lazy" src="img/journal.jpg" alt="Journal screen"></div>
+</div></section>
+
+<section id="kids" class="kids"><div class="wrap">
+  <div class="head">
+    <h2>Kids Bible Stories</h2>
+    <p>Picture-book Bible stories made for reading together with your children. Turn the pages side by side and talk about what you read. Some stories are free, and more come with the Journey Plan.</p>
+  </div>
+  <div class="kidart">
+    <img class="tall" loading="lazy" src="img/david.jpg" alt="David and Goliath story cover">
+    <img class="wide" loading="lazy" src="img/jonah.jpg" alt="Jonah praying on the beach with the big fish behind him">
+  </div>
+</div></section>
+
+<section id="reels" class="care"><div class="wrap head" style="margin-bottom:0">
+  <span class="eyebrow">Coming soon</span>
+  <h2>Reels</h2>
+  <p>Short videos of Bible stories you can relate to.</p>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="head"><h2>More to walk with</h2></div>
+  <div class="grid">
+    <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><h3>Verse of the day</h3><p>A daily verse on your home screen, with an optional Android widget.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><h3>To Read list</h3><p>Keep a checklist of the chapters you want to read next.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg><h3>Share your story</h3><p>If God has helped you through something, share it to encourage others. You choose what gets shared.</p></div>
+  </div>
+</div></section>
+
+<section class="white"><div class="wrap">
+  <div class="head"><h2>How it works</h2></div>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><h3>Get the app</h3><p>Install it from Google Play. No email or password is needed to start.</p></div>
+    <div class="card"><span class="num">2</span><h3>Read or share</h3><p>Open a chapter, or tell your companion what is on your heart.</p></div>
+    <div class="card"><span class="num">3</span><h3>Come back daily</h3><p>Start with the verse of the day, keep your journal, and pick up where you left off.</p></div>
+  </div>
+</div></section>
+
+<section class="care"><div class="wrap">
+  <div class="head"><h2>Built with care</h2></div>
+  <div class="grid">
+    <div class="card"><h3>No pop-up ads</h3><p>Nothing interrupts your reading or your prayer.</p></div>
+    <div class="card"><h3>Chats stay on your phone</h3><p>Chats and the companion's memory of you are stored only on your device. We do not store them on our servers, and the developer cannot read them.</p></div>
+    <div class="card"><h3>Anonymous account</h3><p>No email, phone number, or password is needed.</p></div>
+    <div class="card"><h3>You are in control</h3><p>Delete your chat history or your account from inside the app at any time.</p></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap head" style="margin-bottom:0">
+  <h2>Why we made it</h2>
+  <p>Hard days can feel lonely, and it is not always easy to know where to look in the Bible. Sometimes it is also hard to tell anyone what you are going through. Walk With Me was made to be a place where you can open up without being judged, and find comfort in God&rsquo;s Word, one step at a time. The footprints in our logo are a reminder that you do not walk alone.</p>
+</div></section>
+
+<section id="faq" class="white"><div class="wrap narrow">
+  <div class="head"><h2>Common questions</h2></div>
+  <details><summary>Is it free?</summary><p>Yes. Reading, bookmarks and notes are always free, and the companion includes free conversations each day.</p></details>
+  <details><summary>Is the companion a real person?</summary><p>No. It is an AI. It is not a pastor or a counselor, and it can make mistakes, so check what it says against Scripture.</p></details>
+  <details><summary>What if I am in crisis?</summary><p>Please contact your local emergency number or a crisis line right away. You can find one at <a href="https://findahelpline.com">findahelpline.com</a>.</p></details>
+  <details><summary>Which Bible translation is used?</summary><p>The World English Bible.</p></details>
+  <details><summary>Is there an iPhone version?</summary><p>Not yet. Walk With Me is available for Android.</p></details>
+</div></section>
+
+<div class="cta">
+  <img class="scene" loading="lazy" src="img/path.jpg" alt="">
+  <h2>Take the first step</h2>
+  <p>You do not have to walk alone.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.pathseeker.walkwithme">Get it on Google Play</a></p>
+</div>
+
+<footer id="help">
+  <p><strong>Walk With Me: Bible Companion</strong></p>
+  <p><a href="privacy.html">Privacy policy</a><a href="delete-data.html">Delete your data</a><a href="terms.html">Terms of use</a></p>
+  <p>Support: <a href="mailto:pathseekerapps+wwm@gmail.com">pathseekerapps+wwm@gmail.com</a></p>
+  <p>Made by PathSeeker &middot; &copy; 2026 PathSeeker</p>
+</footer>
+</body>
+</html>
